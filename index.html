@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCI / 生物医药方向 · 中科院 SCI 二区期刊清单（2025 版）</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --brand:#2563eb; --brand-soft:#eff6ff;
+    --green:#059669; --green-soft:#ecfdf5;
+    --orange:#d97706; --orange-soft:#fff7ed;
+    --red:#dc2626; --red-soft:#fef2f2;
+    --purple:#7c3aed; --purple-soft:#f5f3ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1460px;margin:0 auto;padding:20px 20px 80px}
+  h1{font-size:22px;margin:6px 0 4px}
+  h2{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--brand)}
+  .sub{color:var(--muted);font-size:13px}
+  a{color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+
+  /* 口径说明 */
+  .concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .concept{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px}
+  .concept h3{margin:0 0 6px;font-size:14px}
+  .concept p{margin:0;font-size:12.5px;color:var(--muted)}
+  .concept .k{color:var(--ink);font-weight:600}
+
+  /* 筛选栏 */
+  .filters{background:rgba(244,246,250,.96);padding:12px 0;border-bottom:1px solid var(--line)}
+  .filters .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .filters input[type=search],.filters select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;color:var(--ink)}
+  .filters input[type=search]{min-width:200px;flex:1}
+  .filters label{font-size:12px;color:var(--muted)}
+  .chip{font-size:12px;color:var(--brand);background:var(--brand-soft);border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .count{font-size:12px;color:var(--muted);margin-left:auto}
+
+  /* 表格 */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  #t-main{min-width:1360px}
+  #t-fee{min-width:860px}
+  th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}
+  thead th{background:#f8fafc;font-weight:600;white-space:nowrap;cursor:pointer;user-select:none;border-bottom:2px solid #e2e8f0}
+  thead th:hover{background:#eef2f7}
+  thead th .arrow{color:var(--brand);font-size:11px;margin-left:2px}
+  tbody tr:hover{background:#f8fafc}
+  tbody tr.out{opacity:.55}
+  tbody tr.cand{opacity:.62;font-style:italic}
+  td.nw{white-space:nowrap}
+  .jname{font-weight:600}
+  .jsub{color:var(--muted);font-size:11.5px;display:block}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:var(--muted)}
+
+  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600;white-space:nowrap}
+  .z2{background:var(--green-soft);color:var(--green);border:1px solid #a7f3d0}
+  .z3{background:#fef9c3;color:#a16207;border:1px solid #fde68a}
+  .z1{background:var(--orange-soft);color:var(--orange);border:1px solid #fed7aa}
+  .top{background:var(--purple-soft);color:var(--purple);border:1px solid #ddd6fe}
+  .notop{background:#f3f4f6;color:var(--muted);border:1px solid var(--line)}
+
+  .stars{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px}
+  .stars .g{letter-spacing:1px}
+  .stars b{font-size:12px}
+  .s5{color:#16a34a}.s4{color:#65a30d}.s3{color:#ca8a04}.s2{color:#ea580c}.s1{color:#dc2626}
+
+  .tier-tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;margin:1px 2px 1px 0;background:#f3f4f6;color:#374151;border:1px solid var(--line)}
+  .tier-2{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+  .tier-3{background:#fffbeb;color:#b45309;border-color:#fde68a}
+  .tier-1{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+
+  .warn{color:var(--red);font-weight:600}
+  .note{font-size:12px;color:var(--muted)}
+  .flag{font-size:14px}
+
+  details{margin:8px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--brand)}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+
+  @media print{.filters{display:none} body{background:#fff}}
+</style>
+</head>
+<body><div style="margin:16px auto;max-width:1460px;padding:14px 18px;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;color:#7c2d12;font-size:14px"><strong>汇报用工作稿｜数据复核中</strong><br>本页为期刊筛选参考，不是官方分区或录用承诺。两份底稿对部分期刊存在冲突（例如 Computers in Biology and Medicine 的 SCIE 状态），分区、收录、APC、审稿与接收友好度需以期刊官网、Web of Science 与适用的 2025 中科院分区口径逐项确认。后续将扩展到广义生物医药，并标注与 BCI／神经工程的相关层级。</div>
+<div class="wrap">
+  <h1>脑机接口 / 生物医药方向 · 中科院 SCI 二区期刊清单</h1>
+  <div class="sub">口径：中科院《2025 年期刊分区表》升级版（2026 起已停更，2025 版为最后一版官方数据）· 大类二区 <b>或</b> 小类二区 · 含 Top · 全部 SCIE · 国家/出版商以英文标注</div>
+  <div class="sub" style="margin-top:4px">整理日期：2026-12-06 · 用途：投稿选刊（「尽量多发」导向）· 数据为公开信息整理，非官方发布，存疑项已标注</div>
+
+  <h2>0 · 判定口径（先看懂这四个概念）</h2>
+  <div class="concept-grid">
+    <div class="concept"><h3>① 什么是「大类」</h3>
+      <p>中科院把期刊归到 <span class="k">21 个大学科</span>（医学、工程技术、计算机科学、生物学等），每本刊只有一个大类。判断「二区」默认先看大类。</p></div>
+    <div class="concept"><h3>② 什么是「小类」</h3>
+      <p>同一本刊还会被分到若干个 <span class="k">细小学科</span>（如「工程:生物医学」「神经科学」「康复医学」），一本刊有多个小类，每个小类单独评级。本清单把「<span class="k">小类里任一 = 2 区</span>」也纳入。</p></div>
+    <div class="concept"><h3>③ 什么是「Top」</h3>
+      <p>Top 是分区表对<span class="k">各学科排名靠前（通常大类 1 区或 2 区前列）</span>期刊的附加标识，含金量更高、也更难发。本清单把 Top 刊也收录，但单独标注、不推荐「冲量」。</p></div>
+    <div class="concept"><h3>④ 什么是「二区」</h3>
+      <p>中科院按「期刊超越指数」把学科内期刊分 5/15/30/50：<span class="k">1 区前 5%，2 区 6–20%，3 区 21–50%，4 区后 50%</span>。注意它 ≠ JCR 的 Q2（Q2 是 25–50%），<span class="k">中科院二区通常比 JCR Q2 更靠前</span>，两套不可互换。</p></div>
+  </div>
+
+  <div class="card note">
+    <b>中科院分区停更事实：</b>中国科学院文献情报中心 2026-03-27 通告，自 2026 年起不再更新与发布期刊分区表，在线平台/API 于 2026-09-30 停服；多所高校按「向前就近」原则沿用 2025 版认定。<b>若你 2027 年及以后投稿，请先向本单位确认认定政策</b>。
+  </div>
+
+  <div class="card">
+    <b>推荐投稿顺序（尽量多发导向，★ = 友好度）</b>
+    <div style="font-size:12.5px;margin-top:6px;line-height:1.75">
+      <b>① 保底冲量</b>：Biomedical Signal Processing and Control（5★，千级体量、易中、约 3 个月周期）；Neural Networks（社区称较易但审稿慢）、Computer Methods and Programs in Biomedicine（医学 2 区、IF 6.4）。<br>
+      <b>② 方向对口再上</b>：Journal of Neural Engineering、Experimental Neurology、Clinical Neurophysiology、IEEE TBioCAS（门槛中等、周期可预期）。<br>
+      <b>③ 慎投（难 / 慢 / 贵）</b>：Lab on a Chip（微流控顶刊最挑）、IEEE TNSRE / TBME（旗舰、EIC 常直接拒）、HBM / JCBFM / NNR / Neurobiology of Disease / Cerebral Cortex（偏难偏挑）。<br>
+      <span class="note">以上 17 本在 LetPub 均不在中科院预警名单；录用率多为社区定性自述，IEEE 系与神经科学老牌刊的真实门槛常高于表面评级。</span>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="row">
+      <input type="search" id="q" placeholder="搜索期刊名 / ISSN / 国家 / 出版商…">
+      <select id="f-status">
+        <option value="all">全部</option>
+        <option value="in" selected>符合条件</option>
+        <option value="cand">候选待核</option>
+        <option value="out">不符合</option>
+      </select>
+      <select id="f-dalei"><option value="all">全部大类</option></select>
+      <select id="f-top">
+        <option value="all">Top：全部</option>
+        <option value="1">仅 Top</option>
+        <option value="0">非 Top</option>
+      </select>
+      <select id="f-stars">
+        <option value="0">友好度：全部</option>
+        <option value="3">≥ 3 星</option>
+        <option value="4">≥ 4 星</option>
+        <option value="5">5 星</option>
+      </select>
+      <button onclick="resetFilters()" style="padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:13px">重置</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="chip">点击表头可排序</span>
+      <span class="chip">★ 友好度 = 越容易发（非期刊水平）</span>
+      <span class="chip" style="color:var(--green)">绿色「2」= 该分区为二区</span>
+    </div>
+  </div>
+
+  <h2>1 · 期刊总览（可排序 / 筛选）</h2>
+  <div class="table-scroll">
+    <table id="t-main">
+      <thead>
+        <tr>
+          <th data-k="name">期刊 <span class="arrow"></span></th>
+          <th data-k="country">国家 <span class="arrow"></span></th>
+          <th data-k="dalei">大类(2025) <span class="arrow"></span></th>
+          <th>小类(2025)</th>
+          <th data-k="top">Top <span class="arrow"></span></th>
+          <th data-k="ifNum">IF <span class="arrow"></span></th>
+          <th data-k="stars">友好度 <span class="arrow"></span></th>
+          <th data-k="reviewNum">审稿周期 <span class="arrow"></span></th>
+          <th data-k="accNum">录用率 <span class="arrow"></span></th>
+          <th data-k="volNum">年发文 <span class="arrow"></span></th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody id="tb-main"></tbody>
+    </table>
+  </div>
+
+  <h2>2 · 费用明细（版面费 / APC）</h2>
+  <div class="table-scroll">
+    <table id="t-fee">
+      <thead>
+        <tr>
+          <th data-k="name">期刊 <span class="arrow"></span></th>
+          <th data-k="oaType">OA 类型 <span class="arrow"></span></th>
+          <th data-k="apcNum">APC (USD) <span class="arrow"></span></th>
+          <th>非 OA 是否免费</th>
+          <th>超页 / 其他费用</th>
+        </tr>
+      </thead>
+      <tbody id="tb-fee"></tbody>
+    </table>
+  </div>
+
+  <h2>3 · 数据来源与存疑项</h2>
+  <div class="card">
+    <div class="legend" style="margin-bottom:8px">
+      <span><b>分区：</b>中科院《2025 期刊分区表》升级版（LetPub「2025年3月升级版」栏 / JournalCompass / ais.cn 交叉）</span>
+      <span><b>费用：</b>各刊官网 Author Guidelines / Open Access 页</span>
+      <span><b>审稿/录用：</b>出版商公布值 &gt; 统计中位数 &gt; 社区自述</span>
+      <span><b>口碑：</b>知乎 / 小红书 / LetPub 网友评论</span>
+    </div>
+    <div id="disputes">
+      <ol style="margin:0;padding-left:20px;font-size:12.5px">
+        <li><b>分区平台分歧（部分已核实）</b>：LetPub 2025 升级版确认 TBME = 医学 2 区、TBioCAS = 医学 2 区（小类全 3 区）；JNE 小类 2/3/4 区仍存分歧，本表按大类 3 区处理。</li>
+        <li><b>CIBM 预警/收录状态（已核实）</b>：2024-04-29 被 WoS 标记 On Hold，<b>2025-11 因 Editorial De-listing 被剔除出 SCIE</b>（2024 IF 6.3）；本表已将其移出正表、标注勿投。</li>
+        <li><b>影响因子区间过宽</b>：BSPC（4.9–5.7）、CIBM（6.3–8.2）、AIM（6.2–7.6）多源差异大，以 JCR 官方值为准。</li>
+        <li><b>未取得项</b>：Cerebral Cortex、NNR 的一手 APC（TNSRE 确切 IF 已核实为 6.6）。</li>
+        <li><b>APC 两说（已核实 2026-12-06）</b>：BSPC <b>$3,470</b>、AIM <b>$3,440</b>、Experimental Neurology <b>$3,850</b>；TBME/TBioCAS 统一 <b>$2,800</b>；JCBFM <b>$3,000</b>（非 OA 也付版面费）；Lab on a Chip ≈<b>$3,900</b>；TNSRE <b>$2,160</b>。一手未取得：Cerebral Cortex、NNR。</li>
+        <li><b>年发文量口径</b>：OpenAlex 统计与 LetPub「年文章数」数值不一，本表尽量统一口径并注明。</li>
+        <li><b>政策风险</b>：中科院 2025 版停更后，2027 年及以后投稿的「二区」认定需向本单位确认。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card note" style="font-size:12px">
+    免责声明：本文为公开信息整理，中科院分区 2025 版为官方最后一版；影响因子、APC 等会随出版商调整，投稿前请以各刊官网为准。「友好度」是主观综合评分（接受率、审稿速度、门槛、社区口碑），不代表期刊学术水平，仅供选刊参考。
+  </div>
+</div>
+
+<script>
+/* ============================ 数据区（人工维护） ============================ */
+/* 字段说明：
+   name 英文刊名 | nameZh 中文名 | issn | country 国家(英文) | publisher 出版商
+   dalei 大类名称 | daleiZone 大类分区(数字) | top 是否Top(bool)
+   xiaolei: [{t:小类名, z:分区数字}]   z 为 2 的会绿色高亮
+   if_ IF(字符串,可为区间) | ifNum IF数值(排序用,区间取中点)
+   stars 友好度 1-5 | oaType | apc APC字符串 | apcNum APC数值(排序用) | free 非OA是否免费
+   review 审稿周期(字符串) | reviewNum 审稿数值(天,排序用) | acc 录用率(字符串) | accNum 录用率数值(%) | volume 年发文 | volNum 年发文数值
+   note 备注 | status: 'in'符合 / 'out'不符合 | reason 不符合原因
+*/
+var JOURNALS = [
+  // ---- 大类二区 · 非 Top（核心 10 本） ----
+  {name:"Biomedical Signal Processing and Control", nameZh:"生物医学信号处理与控制", issn:"1746-8094", country:"United Kingdom", publisher:"Elsevier", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"工程:生物医学",z:3}], if_:"5.7", ifNum:5.7, stars:5, oaType:"混合OA", apc:"3,470", apcNum:3470, free:"是（0 元）", review:"203 天（投稿→接收）", reviewNum:203, acc:"未公开", accNum:null, volume:"1,858", volNum:1858, note:"年发文量全表最大、国人占比高、EEG/BCI 为主题前三；可零成本", status:"in", url:"https://www.journals.elsevier.com/biomedical-signal-processing-and-control"},
+  {name:"Computers in Biology and Medicine", nameZh:"生物学与医学中的计算机", issn:"0010-4825", country:"United States", publisher:"Elsevier", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"工程:生物医学",z:2},{t:"数学与计算生物学",z:1},{t:"生物学",z:2},{t:"计算机:跨学科应用",z:2}], if_:"已剔除（原 6.3）", ifNum:null, stars:null, oaType:"混合OA", apc:"3,080", apcNum:3080, free:"是（0 元）", review:"首轮 76 天", reviewNum:76, acc:"约 48%（网友自述）", accNum:48, volume:"1,603", volNum:1603, note:"2025-11 被剔除 SCIE（Editorial De-listing，2024-04 起 On Hold），勿投", status:"out", reason:"已剔除 SCIE（2025-11）", url:"https://www.editorialmanager.com/CIBM/"},
+  {name:"IEEE Transactions on Neural Systems and Rehabilitation Engineering", nameZh:"IEEE 神经系统与康复工程汇刊", issn:"1534-4320", country:"United States", publisher:"IEEE", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"康复医学",z:1},{t:"工程:生物医学",z:2}], if_:"6.6", ifNum:6.6, stars:2, oaType:"完全OA", apc:"2,160", apcNum:2160, free:"必付", review:"6–12 周（案例约 141 天）", reviewNum:90, acc:"未公开", accNum:null, volume:"407–426", volNum:417, note:"BCI 旗舰；网友报 EIC 常不送审直接拒，方法/统计要求硬", status:"in", url:"https://mc.manuscriptcentral.com/tnsre"},
+  {name:"Experimental Neurology", nameZh:"实验神经病学", issn:"0014-4886", country:"United States", publisher:"Elsevier (Academic Press)", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"神经科学",z:2}], if_:"4.8", ifNum:4.8, stars:3, oaType:"混合OA", apc:"3,850", apcNum:3850, free:"是（0 元）", review:"首决 15 天；接收约 99 天", reviewNum:99, acc:"约 56%（网友自述）", accNum:56, volume:"343–399", volNum:370, note:"首决全表最快；欢迎神经调控/再生机制类稿件", status:"in", url:"https://www.editorialmanager.com/YEXNR/"},
+  {name:"IEEE Transactions on Biomedical Engineering", nameZh:"IEEE 生物医学工程汇刊", issn:"0018-9294", country:"United States", publisher:"IEEE", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"工程:生物医学",z:2}], if_:"4.4", ifNum:4.4, stars:2, oaType:"混合OA", apc:"2,800", apcNum:2800, free:"是（0 元，超页另计）", review:"首轮 68 天", reviewNum:68, acc:"约 50%，秒拒约 17%", accNum:50, volume:"484", volNum:484, extra:"超页 前2页 $250/页、之后 $350/页；自愿版费 $110/页", note:"老牌；要求「工程贡献足够新」；大类分区平台有 2/3 区分歧", status:"in", url:"https://mc.manuscriptcentral.com/tbme-ieee"},
+  {name:"IEEE Transactions on Biomedical Circuits and Systems", nameZh:"IEEE 生物医学电路与系统汇刊", issn:"1932-4545", country:"United States", publisher:"IEEE", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"工程:生物医学",z:3},{t:"电子与电气",z:3}], if_:"5.1", ifNum:5.1, stars:3, oaType:"混合OA", apc:"2,800", apcNum:2800, free:"是（0 元，超页另计）", review:"初审 6–10 周", reviewNum:56, acc:"未公开", accNum:null, volume:"87", volNum:87, extra:"超页费另计（金额未取得）", note:"植入式/低功耗神经接口电路少数对口刊；需实测硬件；分区平台分歧", status:"in", url:"https://mc.manuscriptcentral.com/tbcas-ieee"},
+  {name:"Human Brain Mapping", nameZh:"人脑图谱", issn:"1065-9471", country:"United States", publisher:"Wiley", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"神经成像",z:2},{t:"核医学",z:2},{t:"神经科学",z:3}], if_:"4.0", ifNum:4.0, stars:2, oaType:"完全OA", apc:"3,520", apcNum:3520, free:"必付（可申请减免）", review:"172 天", reviewNum:172, acc:"约 17%（网友自述）", accNum:17, volume:"376", volNum:376, note:"OHBM 旗舰；EEG/fMRI 方法学友好；必付 APC；纯解码精度稿难过", status:"in", url:"https://onlinelibrary.wiley.com/journal/10970193"},
+  {name:"Journal of Cerebral Blood Flow & Metabolism", nameZh:"脑血流与代谢杂志", issn:"0271-678X", country:"United States", publisher:"SAGE", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"内分泌与代谢",z:2},{t:"血液学",z:2},{t:"神经科学",z:2}], if_:"4.7", ifNum:4.7, stars:2, oaType:"混合OA", apc:"3,000（+VAT；会员 2,250）", apcNum:3000, free:"否（订阅也付版面费 $130/页）", review:"149 天", reviewNum:149, acc:"约 25%", accNum:25, volume:"195", volNum:195, extra:"版面费 $130/页（非会员）、$97/页（会员）", note:"神经血管耦合金标准刊；fNIRS/血流 BCI 有接口；要机制深度", status:"in", url:"https://mc.manuscriptcentral.com/jcbfm"},
+  {name:"Neurorehabilitation and Neural Repair", nameZh:"神经康复与神经修复", issn:"1545-9683", country:"United States", publisher:"SAGE", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"康复医学",z:1},{t:"临床神经病学",z:2}], if_:"4.0", ifNum:4.0, stars:2, oaType:"混合OA", apc:"约 4,400（官网未列）", apcNum:4400, free:"是（0 元，约七成作者选此）", review:"初审 28 天；接收 193 天", reviewNum:193, acc:"约 14.5%", accNum:14.5, volume:"81–86", volNum:84, note:"小类康复 1 区；卒中/SCI 的 BCI 康复试验对口；录用率低", status:"in", url:"https://mc.manuscriptcentral.com/nnr"},
+  {name:"Lab on a Chip", nameZh:"芯片实验室", issn:"1473-0197", country:"United Kingdom", publisher:"Royal Society of Chemistry", dalei:"工程技术", daleiZone:2, top:false, xiaolei:[{t:"生化研究方法",z:1},{t:"分析化学",z:1},{t:"仪器仪表",z:2},{t:"化学:综合",z:2},{t:"纳米科技",z:3}], if_:"6.1–6.4", ifNum:6.25, stars:1, oaType:"混合OA", apc:"约 3,900（£3,100）", apcNum:3900, free:"是（0 元）", review:"约 2.6 个月", reviewNum:78, acc:"未公开（社区称难）", accNum:null, volume:"419–596", volNum:500, note:"微流控顶刊，很挑（社区 1★）；非 microfluidics 主题易被拒", status:"in", url:"https://mc.manuscriptcentral.com/lc"},
+
+  // ---- 大类二区 · Top（备查，不推荐冲量） ----
+  {name:"Artificial Intelligence in Medicine", nameZh:"医学人工智能", issn:"0933-3657", country:"Netherlands", publisher:"Elsevier", dalei:"医学", daleiZone:2, top:true, xiaolei:[{t:"计算机:AI",z:2},{t:"工程:生物医学",z:2},{t:"医学信息",z:2}], if_:"7.8", ifNum:7.8, stars:3, oaType:"混合OA", apc:"3,440", apcNum:3440, free:"是（0 元）", review:"248 天", reviewNum:248, acc:"约 55%", accNum:55, volume:"202", volNum:202, note:"双盲；要方法新颖 + 真实临床场景；Top 刊更挑", status:"in", url:"https://www.sciencedirect.com/journal/artificial-intelligence-in-medicine"},
+  {name:"Neural Networks", nameZh:"神经网络", issn:"0893-6080", country:"Netherlands", publisher:"Elsevier", dalei:"计算机科学", daleiZone:2, top:true, xiaolei:[{t:"计算机:AI",z:2},{t:"神经科学",z:2}], if_:"7.2", ifNum:7.2, stars:3, oaType:"混合OA", apc:"2,760", apcNum:2760, free:"是（0 元）", review:"官网 10.5 周（作者反馈约 12 个月）", reviewNum:270, acc:"未公开", accNum:null, volume:"856", volNum:856, note:"要理论增量（收敛性/复杂度/消融）；作者反馈周期偏长", status:"in", url:"https://www.sciencedirect.com/journal/neural-networks"},
+  {name:"Neurobiology of Disease", nameZh:"疾病神经生物学", issn:"0969-9961", country:"Netherlands", publisher:"Elsevier", dalei:"医学", daleiZone:2, top:true, xiaolei:[{t:"神经科学",z:2}], if_:"5.6–5.9", ifNum:5.75, stars:2, oaType:"完全OA", apc:"4,060", apcNum:4060, free:"必付", review:"76 天（初审约 3 天）", reviewNum:76, acc:"未公开", accNum:null, volume:"455", volNum:455, note:"收阴性结果；须落到疾病机制通路；Top 刊", status:"in", url:"https://www.sciencedirect.com/journal/neurobiology-of-disease"},
+
+  // ---- 不符合（大类既非 2 区、小类也无 2 区；或超出二区） ----
+  {name:"Journal of Neural Engineering", nameZh:"神经工程杂志", issn:"1741-2560", country:"United Kingdom", publisher:"IOP Publishing", dalei:"医学", daleiZone:3, top:false, xiaolei:[{t:"工程:生物医学",z:3},{t:"神经科学",z:3}], if_:"3.98", ifNum:3.98, stars:3, oaType:"混合OA", apc:"2,700", apcNum:2700, free:"是（0 元）", review:"—", reviewNum:null, acc:"—", accNum:null, volume:"—", volNum:null, note:"BCI 最对口刊，但 2025 版大类 3 区（2023 版曾 2 区）；不卡分区时仍为最优", status:"out", reason:"大类 3 区、小类 3 区", url:"https://iopscience.iop.org/journal/1741-2552"},
+  {name:"Journal of NeuroEngineering and Rehabilitation", nameZh:"神经工程与康复杂志", issn:"1743-0003", country:"United Kingdom", publisher:"BioMed Central (Springer Nature)", dalei:"医学", daleiZone:1, top:true, xiaolei:[{t:"康复医学",z:1},{t:"工程:生物医学",z:2},{t:"神经科学",z:2}], if_:"5.2–6.0", ifNum:5.6, stars:3, oaType:"完全OA", apc:"4,190", apcNum:4190, free:"必付", review:"—", reviewNum:null, acc:"—", accNum:null, volume:"—", volNum:null, note:"大类 1 区，高于二区；全 OA；BCI 康复方向权威", status:"out", reason:"大类 1 区（高于二区）", url:"https://jneuroengrehab.biomedcentral.com/"},
+  {name:"Cerebral Cortex", nameZh:"大脑皮层", issn:"1047-3211", country:"United Kingdom", publisher:"Oxford University Press", dalei:"医学", daleiZone:3, top:false, xiaolei:[{t:"神经科学",z:3}], if_:"2.9–3.0", ifNum:2.95, stars:2, oaType:"混合OA", apc:"未取得（二手 4,798–5,038）", apcNum:null, free:"是（0 元）", review:"—", reviewNum:null, acc:"—", accNum:null, volume:"—", volNum:null, note:"2023 版曾 2 区；中文经验帖多为过期信息", status:"out", reason:"大类 3 区、小类 3 区", url:"https://academic.oup.com/cercor"},
+  {name:"Clinical Neurophysiology", nameZh:"临床神经生理学", issn:"1388-2457", country:"Netherlands", publisher:"Elsevier", dalei:"医学", daleiZone:3, top:false, xiaolei:[{t:"临床神经病学",z:3},{t:"神经科学",z:3}], if_:"3.4", ifNum:3.4, stars:3, oaType:"混合OA", apc:"3,980", apcNum:3980, free:"—", review:"—", reviewNum:null, acc:"—", accNum:null, volume:"—", volNum:null, note:"由 2 区回落至 3 区", status:"out", reason:"大类 3 区、小类 3 区", url:"https://www.sciencedirect.com/journal/clinical-neurophysiology"},
+  {name:"IEEE Transactions on Affective Computing", nameZh:"IEEE 情感计算汇刊", issn:"1949-3045", country:"United States", publisher:"IEEE", dalei:"计算机科学", daleiZone:1, top:true, xiaolei:[{t:"计算机:AI",z:2},{t:"计算机:控制论",z:2}], if_:"9.8–11.3", ifNum:10.5, stars:1, oaType:"混合OA", apc:"未取得", apcNum:null, free:"—", review:"—", reviewNum:null, acc:"—", accNum:null, volume:"—", volNum:null, note:"2025 版升 1 区 Top，超出二区", status:"out", reason:"大类 1 区 Top（高于二区）", url:"https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=5165369"},
+
+  // ---- 候选（待核实，分区/IF/费用以最终核实为准） ----
+  {name:"IEEE Journal of Biomedical and Health Informatics", nameZh:"IEEE 生物医学与健康信息学期刊", issn:"2168-2194", country:"United States", publisher:"IEEE", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"医学信号/健康信息学强相关", status:"in", reason:""},
+  {name:"Computer Methods and Programs in Biomedicine", nameZh:"生物医学中的计算机方法与程序", issn:"0169-2607", country:"Netherlands", publisher:"Elsevier", dalei:"医学", daleiZone:2, top:false, xiaolei:[{t:"计算机:跨学科应用",z:2},{t:"计算机:理论方法",z:2},{t:"工程:生物医学",z:2},{t:"医学:信息",z:3}], if_:"6.4", ifNum:6.4, stars:null, oaType:"混合OA", apc:"未取得", apcNum:null, free:"是（0 元）", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"医学计算/信号处理主流刊，2025 版医学 2 区（LetPub 一手核实）", status:"in", reason:""},
+  {name:"Journal of Neuroscience Methods", nameZh:"神经科学方法杂志", issn:"0165-0270", country:"Netherlands", publisher:"Elsevier", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"神经方法学，EEG/BCI 方法友好", status:"in", reason:""},
+  {name:"NeuroImage: Clinical", nameZh:"神经影像：临床", issn:"2213-1582", country:"Netherlands", publisher:"Elsevier", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"完全OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"临床神经影像", status:"in", reason:""},
+  {name:"Frontiers in Neuroscience", nameZh:"神经科学前沿", issn:"1662-453X", country:"Switzerland", publisher:"Frontiers Media", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"完全OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"开放获取大盘刊，体量大", status:"in", reason:""},
+  {name:"Brain Topography", nameZh:"脑地形图", issn:"0896-0267", country:"United States", publisher:"Springer", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"EEG 源成像/脑地形", status:"in", reason:""},
+  {name:"Biomedical Optics Express", nameZh:"生物医学光学快报", issn:"2156-7085", country:"United States", publisher:"Optica", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"fNIRS/近红外成像对口", status:"in", reason:""},
+  {name:"Neurophotonics", nameZh:"神经光子学", issn:"2329-423X", country:"United States", publisher:"SPIE", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"fNIRS/脑功能成像", status:"in", reason:""},
+  {name:"IEEE Sensors Journal", nameZh:"IEEE 传感器期刊", issn:"1530-437X", country:"United States", publisher:"IEEE", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"可穿戴/生理传感器", status:"in", reason:""},
+  {name:"Physics in Medicine and Biology", nameZh:"医学与生物物理学", issn:"0031-9155", country:"United Kingdom", publisher:"IOP Publishing", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"医学物理/成像", status:"in", reason:""},
+  {name:"Medical & Biological Engineering & Computing", nameZh:"医学与生物工程与计算", issn:"0140-0118", country:"Germany", publisher:"Springer", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"生物医学工程传统刊", status:"in", reason:""},
+  {name:"Journal of Neuroscience Research", nameZh:"神经科学研究杂志", issn:"0360-4012", country:"United States", publisher:"Wiley", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"待核", status:"in", reason:""},
+  {name:"Neural Computing and Applications", nameZh:"神经计算与应用", issn:"0941-0643", country:"Germany", publisher:"Springer", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"神经计算/机器学习应用", status:"in", reason:""},
+  {name:"Cognitive Neurodynamics", nameZh:"认知神经动力学", issn:"1871-4080", country:"Germany", publisher:"Springer", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"认知计算/神经动力学", status:"in", reason:""},
+  {name:"Brain-Computer Interfaces", nameZh:"脑机接口（专刊）", issn:"2326-263X", country:"United Kingdom", publisher:"Taylor & Francis", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"待核", ifNum:null, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"BCI 专刊，体量小", status:"in", reason:""},
+  {name:"IEEE Transactions on Instrumentation and Measurement", nameZh:"IEEE 仪器与测量汇刊", issn:"0018-9456", country:"United States", publisher:"IEEE", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"二手 ≈5.6", ifNum:5.6, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"脑科学仪器/神经信号采集测量；二手分区 2区 Top、IF≈5.6（待 LetPub 核实）", status:"in", reason:""},
+  {name:"Neurotherapeutics", nameZh:"神经治疗学", issn:"1933-7213", country:"United States", publisher:"Springer", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"二手 ≈4.49", ifNum:4.49, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"神经调控/神经治疗；二手分区 医学2区（待核实）", status:"in", reason:""},
+  {name:"Journal of Magnetic Resonance Imaging", nameZh:"磁共振成像杂志", issn:"1053-1807", country:"United States", publisher:"Wiley", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"二手 ≈4.3", ifNum:4.3, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"脑成像/MRI；二手分区 医学2区（待核实）", status:"in", reason:""},
+  {name:"Neurocomputing", nameZh:"神经计算", issn:"0925-2312", country:"Netherlands", publisher:"Elsevier", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"二手 ≈6.7", ifNum:6.7, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"神经信号解码/神经计算；二手分区 计算机2区（待核实）", status:"in", reason:""},
+  {name:"IEEE Transactions on Circuits and Systems I: Regular Papers", nameZh:"IEEE 电路与系统-I 汇刊", issn:"1549-8328", country:"United States", publisher:"IEEE", dalei:"待核", daleiZone:null, top:false, xiaolei:[], if_:"二手 ≈5.6", ifNum:5.6, stars:null, oaType:"混合OA", apc:"待核", apcNum:null, free:"待核", review:"待核", reviewNum:null, acc:"待核", accNum:null, volume:"待核", volNum:null, note:"植入式电极/神经接口前端电路；二手分区 工程技术2区 Top（待核实）", status:"in", reason:""}
+];
+
+/* ============================ 渲染逻辑 ============================ */
+var state = {q:"", status:"in", dalei:"all", top:"all", stars:0, sortKey:"stars", sortDir:-1};
+
+function zoneBadge(z, showNum){
+  if(z==null) return '<span class="badge" style="background:#f3f4f6;color:#9ca3af;border:1px solid var(--line)">待核</span>';
+  var cls = z===2 ? "z2" : (z===3 ? "z3" : "z1");
+  return '<span class="badge '+cls+'">'+z+' 区</span>';
+}
+function tierTag(t, z){
+  var cls = z===2 ? "tier-2" : (z===3 ? "tier-3" : "tier-1");
+  return '<span class="tier-tag '+cls+'">'+t+'·'+z+'</span>';
+}
+function starsHtml(n){
+  if(n==null) return '<span class="note">待核</span>';
+  var s="";
+  for(var i=1;i<=5;i++){ s += i<=n ? "★" : "☆"; }
+  return '<span class="stars s'+n+'"><span class="g">'+s+'</span><b>'+n+'</b></span>';
+}
+function numSort(v){ return (v==null || v==="") ? -1e9 : Number(v); }
+
+function filtered(){
+  var rows = JOURNALS.slice();
+  var q = state.q.trim().toLowerCase();
+  if(q){
+    rows = rows.filter(function(j){
+      return (j.name+" "+j.nameZh+" "+j.issn+" "+j.country+" "+j.publisher).toLowerCase().indexOf(q)>=0;
+    });
+  }
+  if(state.status !== "all") rows = rows.filter(function(j){
+    var eff = (j.dalei==="待核") ? "cand" : j.status;
+    return eff === state.status;
+  });
+  if(state.dalei !== "all") rows = rows.filter(function(j){ return j.dalei === state.dalei; });
+  if(state.top !== "all") rows = rows.filter(function(j){ return String(j.top ? 1 : 0) === state.top; });
+  if(state.stars > 0) rows = rows.filter(function(j){ return j.stars!=null && j.stars >= state.stars; });
+
+  var k = state.sortKey, dir = state.sortDir;
+  var val = {
+    name: function(j){ return j.name; },
+    country: function(j){ return j.country; },
+    dalei: function(j){ return (j.dalei||"") + String(j.daleiZone==null?9:j.daleiZone); },
+    top: function(j){ return j.top ? 1 : 0; },
+    ifNum: function(j){ return numSort(j.ifNum); },
+    stars: function(j){ return j.stars==null ? -1 : j.stars; },
+    reviewNum: function(j){ return numSort(j.reviewNum); },
+    accNum: function(j){ return numSort(j.accNum); },
+    volNum: function(j){ return numSort(j.volNum); },
+    oaType: function(j){ return j.oaType||""; },
+    apcNum: function(j){ return numSort(j.apcNum); }
+  }[k];
+  rows.sort(function(a,b){
+    var va = val(a), vb = val(b);
+    if(va<vb) return -1*dir; if(va>vb) return 1*dir; return 0;
+  });
+  return rows;
+}
+
+function render(){
+  var rows = filtered();
+
+  var mh = document.getElementById("tb-main");
+  mh.innerHTML = "";
+  rows.forEach(function(j){
+    var tr = document.createElement("tr");
+    var eff = (j.dalei==="待核") ? "cand" : j.status;
+    if(eff==="out") tr.className = "out";
+    if(eff==="cand") tr.className = "cand";
+    var xl = (j.xiaolei||[]).map(function(x){ return tierTag(x.t,x.z); }).join("") || '<span class="note">待核</span>';
+    var topBadge = j.top ? '<span class="badge top">Top</span>' : '<span class="badge notop">非Top</span>';
+    var note = j.note || "";
+    if(eff==="out") note = '<span class="warn">✕ 不符合：</span>' + (j.reason||"") + (note?(" · "+note):"");
+    else if(eff==="cand") note = '<span class="warn">△ 候选待核：</span>2025 分区未确认' + (note?(" · "+note):"");
+    else if(/待核/.test(note)) note = '<span class="note">待核</span>';
+    tr.innerHTML =
+      '<td><span class="jname">'+j.name+'</span><span class="jsub">'+j.nameZh+'</span><span class="mono">'+j.issn+'</span></td>'+
+      '<td>'+j.country+'<span class="jsub">'+j.publisher+'</span></td>'+
+      '<td>'+zoneBadge(j.daleiZone)+'<span class="jsub">'+j.dalei+'</span></td>'+
+      '<td>'+xl+'</td>'+
+      '<td>'+topBadge+'</td>'+
+      '<td class="nw"><b>'+j.if_+'</b></td>'+
+      '<td>'+starsHtml(j.stars)+'</td>'+
+      '<td>'+(j.review||'—')+'</td>'+
+      '<td>'+(j.acc||'—')+'</td>'+
+      '<td class="nw">'+(j.volume||'—')+'</td>'+
+      '<td class="note">'+note+'</td>';
+    mh.appendChild(tr);
+  });
+
+  var fh = document.getElementById("tb-fee");
+  fh.innerHTML = "";
+  rows.forEach(function(j){
+    var tr = document.createElement("tr");
+    var eff = (j.dalei==="待核") ? "cand" : j.status;
+    if(eff==="out") tr.className = "out";
+    if(eff==="cand") tr.className = "cand";
+    var apc = j.apc==="待核" || j.apc==="未公开" || j.apc==="未取得"
+      ? '<span class="note">'+j.apc+'</span>' : '<b>'+j.apc+'</b>';
+    tr.innerHTML =
+      '<td><span class="jname">'+j.name+'</span><span class="jsub">'+j.nameZh+'</span></td>'+
+      '<td>'+(j.oaType||'—')+'</td>'+
+      '<td>'+apc+'</td>'+
+      '<td>'+(j.free||'—')+'</td>'+
+      '<td class="note">'+(j.extra||"—")+'</td>';
+    fh.appendChild(tr);
+  });
+
+  document.getElementById("count").textContent = "显示 " + rows.length + " / " + JOURNALS.length + " 本";
+}
+
+function buildFilters(){
+  var dl = {};
+  JOURNALS.forEach(function(j){ if(j.dalei && j.dalei!=="待核") dl[j.dalei]=1; });
+  var sel = document.getElementById("f-dalei");
+  Object.keys(dl).sort().forEach(function(d){
+    var o = document.createElement("option"); o.value=d; o.textContent=d; sel.appendChild(o);
+  });
+}
+
+function bindSort(){
+  document.querySelectorAll("table thead th[data-k]").forEach(function(th){
+    th.addEventListener("click", function(){
+      var k = th.getAttribute("data-k");
+      if(state.sortKey === k){ state.sortDir = -state.sortDir; } else { state.sortKey = k; state.sortDir = (k==="name"||k==="country"||k==="dalei"||k==="oaType") ? 1 : -1; }
+      render();
+      updateArrows();
+    });
+  });
+}
+function updateArrows(){
+  document.querySelectorAll("table thead th[data-k] .arrow").forEach(function(a){ a.textContent=""; });
+  document.querySelectorAll("table thead th[data-k]").forEach(function(th){
+    if(th.getAttribute("data-k")===state.sortKey){
+      th.querySelector(".arrow").textContent = state.sortDir===1 ? "▲" : "▼";
+    }
+  });
+}
+
+function bindFilters(){
+  var q = document.getElementById("q");
+  q.addEventListener("input", function(){ state.q = q.value; render(); });
+  document.getElementById("f-status").addEventListener("change", function(e){ state.status=e.target.value; render(); });
+  document.getElementById("f-dalei").addEventListener("change", function(e){ state.dalei=e.target.value; render(); });
+  document.getElementById("f-top").addEventListener("change", function(e){ state.top=e.target.value; render(); });
+  document.getElementById("f-stars").addEventListener("change", function(e){ state.stars=Number(e.target.value); render(); });
+}
+function resetFilters(){
+  state.q=""; state.status="in"; state.dalei="all"; state.top="all"; state.stars=0;
+  document.getElementById("q").value="";
+  document.getElementById("f-status").value="in";
+  document.getElementById("f-dalei").value="all";
+  document.getElementById("f-top").value="all";
+  document.getElementById("f-stars").value="0";
+  render();
+}
+
+buildFilters();
+bindFilters();
+bindSort();
+render();
+updateArrows();
+</script>
+</body>
+</html>
+
